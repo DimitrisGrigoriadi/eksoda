@@ -263,15 +263,48 @@ input,select,textarea{font-size:16px}
 .ringwrap span svg.ico{width:22px;height:22px;transform:none;color:var(--muted)}
 .gh[data-fold]::after{content:"";width:7px;height:7px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:rotate(45deg);margin:0 4px 3px 8px;transition:transform .15s}
 .gh.folded::after{transform:rotate(-45deg);margin-bottom:0}
+/* 22 */
+.out{color:var(--bad)!important}
+.ym span{min-width:0;overflow-wrap:anywhere}.ym b{flex-shrink:0}
+details.ym{display:block}
+details.ym summary{display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none;cursor:pointer}
+details.ym summary::-webkit-details-marker{display:none}
+details.ym .gl{padding:6px 0 2px 12px}
+details.ym .gl div{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);padding:3px 0}
+details.ym .gl span{min-width:0}
+.pill .ico{width:15px;height:15px}
+.icg{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.icg button{aspect-ratio:1;border:1.5px solid var(--line);border-radius:14px;background:var(--card,transparent);display:grid;place-items:center;color:var(--fg)}
+.icg button .ico{width:22px;height:22px}
+.icg button.on{border-color:var(--accent,var(--save));background:var(--soft)}
+.ringwrap .rc{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.ringwrap .rc svg.ico{width:18px!important;height:18px!important}
+.ringwrap .rc em{font-style:normal;font-size:10.5px;font-weight:600;line-height:1}
+.sph{width:100%;border:0;background:none;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:2px 0;color:var(--fg);font:inherit}
+.sph span{font-weight:600;font-size:14.5px}.sph small{display:block;font-weight:400;color:var(--muted);font-size:11.5px;margin-top:2px}
+.sph .chev{color:var(--muted)}
+.spr{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:6px;border-top:1px solid var(--line);padding:8px 0}
+.spr>button{border:0;background:none;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:0;color:var(--fg);font:inherit;font-size:13.5px}
+.spr>button b{font-weight:600;white-space:nowrap}.spr>button b i{font-style:normal;color:var(--muted);font-weight:400}
+.spr>button .tr{grid-column:1/-1;height:4px;border-radius:2px;background:var(--soft);overflow:hidden;display:block}
+.spr>button .tr i{display:block;height:100%}
+.spr.off>button{opacity:.45}
+.ck{position:relative;width:24px;height:24px;display:block}
+.ck input{position:absolute;opacity:0;inset:0;margin:0;width:24px;height:24px}
+.ck i{display:block;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line);background:var(--card,transparent)}
+.ck input:checked+i{background:var(--want);border-color:var(--want)}
+.ck input:checked+i::after{content:"";position:absolute;left:8px;top:4px;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ck input:focus-visible+i{outline:2px solid var(--want);outline-offset:2px}
+.fund .t small .out{font-weight:600}
 
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 11h10.6L20 8H6.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.4" fill="currentColor"/><circle cx="17" cy="19" r="1.4" fill="currentColor"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14c1.8.8 3 2.6 3 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M11 3v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8 4 4 7l2 3 2-1v11h8V9l2 1 2-3-4-3a4 4 0 0 1-8 0z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></symbol><symbol id="i-run" viewBox="0 0 24 24"><circle cx="15" cy="4.5" r="1.8" fill="currentColor"/><path d="m9 21 3-6 3 2v4M6 12l3-4 4 1 2 3 3 1M12 15l-1-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M19 19v2H6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-plane" viewBox="0 0 24 24"><path d="M10 14 3 11l1.5-1.5 7 1 4-4.5c1-1 2.5-1.5 3.2-.8s.2 2.2-.8 3.2L13.5 12.5l1 7L13 21l-3-7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-4l2-5h12l2 5v4zM4 16v2M20 16v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="13.5" r="1.2" fill="currentColor"/><circle cx="16" cy="13.5" r="1.2" fill="currentColor"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-jar" viewBox="0 0 24 24"><ellipse cx="10" cy="6" rx="6" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 6v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V6M4 10v4c0 1.4 2.7 2.5 6 2.5M4 14v4c0 1.4 2.7 2.5 6 2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="16" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8zM7.5 8.5h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-pie" viewBox="0 0 24 24"><path d="M12 3v9h9A9 9 0 1 1 12 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 11h10.6L20 8H6.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.4" fill="currentColor"/><circle cx="17" cy="19" r="1.4" fill="currentColor"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14c1.8.8 3 2.6 3 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M11 3v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8 4 4 7l2 3 2-1v11h8V9l2 1 2-3-4-3a4 4 0 0 1-8 0z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></symbol><symbol id="i-run" viewBox="0 0 24 24"><circle cx="15" cy="4.5" r="1.8" fill="currentColor"/><path d="m9 21 3-6 3 2v4M6 12l3-4 4 1 2 3 3 1M12 15l-1-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M19 19v2H6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-plane" viewBox="0 0 24 24"><path d="M10 14 3 11l1.5-1.5 7 1 4-4.5c1-1 2.5-1.5 3.2-.8s.2 2.2-.8 3.2L13.5 12.5l1 7L13 21l-3-7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-4l2-5h12l2 5v4zM4 16v2M20 16v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="13.5" r="1.2" fill="currentColor"/><circle cx="16" cy="13.5" r="1.2" fill="currentColor"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-jar" viewBox="0 0 24 24"><ellipse cx="10" cy="6" rx="6" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 6v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V6M4 10v4c0 1.4 2.7 2.5 6 2.5M4 14v4c0 1.4 2.7 2.5 6 2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="16" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8zM7.5 8.5h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-pie" viewBox="0 0 24 24"><path d="M12 3v9h9A9 9 0 1 1 12 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol><symbol id="i-pillow" viewBox="0 0 24 24"><path d="M5 7c3-2 11-2 14 0 1.5 3 1.5 7 0 10-3 2-11 2-14 0-1.5-3-1.5-7 0-10z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 10.5c2 1 4 1 6 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3M16.5 13h1M16.5 17h1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol></defs></svg>
 <div class="app"><main id="view"></main></div>
 <nav class="tabs"><div class="in"><button data-tab="home"><svg aria-hidden="true"><use href="#i-home"/></svg>Главная</button><button data-tab="spend"><svg aria-hidden="true"><use href="#i-pie"/></svg>Траты</button><button data-tab="add" class="add"><svg aria-hidden="true"><use href="#i-plus"/></svg>Записать</button><button data-tab="plan"><svg aria-hidden="true"><use href="#i-list"/></svg>План</button><button data-tab="funds"><svg aria-hidden="true"><use href="#i-jar"/></svg>Копилки</button></div></nav>
 <script>
-const APP_VERSION="2026-11-28.21";
+const APP_VERSION="2026-11-28.22";
 (async()=>{try{const r=await fetch("./version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
  if(v&&v!==APP_VERSION){let k;try{k=sessionStorage.getItem("eks_reload")}catch(e){}
   if(k===v)return;try{sessionStorage.setItem("eks_reload",v)}catch(e){}
@@ -647,7 +680,7 @@ const tys=v=>Math.abs(v)>=1e6?(v/1e6).toLocaleString("ru-RU",{maximumFractionDig
 const daysIn=k=>new Date(Number(k.slice(0,4)),Number(k.slice(5)),0).getDate();
 function daysLeft(k){const t=todayStr();if(t.slice(0,7)!==k)return k>t.slice(0,7)?daysIn(k):0;return daysIn(k)-Number(t.slice(8))+1}
 const I=id=>`<svg class="ico" aria-hidden="true"><use href="#i-${id}"/></svg>`;
-const CAT_ICON={flat:"home",util:"bolt",credit:"file",tax:"file",food:"cart",parents:"people",med:"heart",cafe:"cup",stuff:"shirt",gifts:"gift",wish:"star",fun:"play",subs:"bolt",sport:"run",edu:"book",trip:"plane",auto:"car",pers1:"user",pers2:"user",pgift1:"gift",pgift2:"gift",saving:"jar",snp:"jar",big:"jar"};
+const CAT_ICON={flat:"home",util:"bolt",credit:"file",tax:"file",food:"cart",parents:"people",med:"heart",cafe:"cup",stuff:"shirt",gifts:"gift",wish:"star",fun:"play",subs:"bolt",sport:"run",edu:"book",trip:"plane",auto:"car",auto1:"car",auto2:"car",pers1:"user",pers2:"user",pgift1:"gift",pgift2:"gift",saving:"jar",snp:"jar",big:"jar"};
 const icoOf=c=>isFundKey(c)?"jar":CAT_ICON[c]||"tag";
 const people=()=>(T()?.people||[]).filter(Boolean);
 const dShort=d=>Number(d.slice(8))+" "+MONTH_GEN[Number(d.slice(5,7))-1];
@@ -689,12 +722,12 @@ if(tg?.BackButton)try{tg.BackButton.onClick(goBack)}catch(e){}
 
 /* ---------- Главная ---------- */
 function viewHome(){
-  const s=sums(cur),t=tgt(),base=s.inc||1,left=s.plan.want-s.fact.want,dl=daysLeft(cur);
+  const s=sums(cur),t=tgt(),base=s.inc||1,left=spendLeft(),dl=daysLeft(cur);
   const td=todayStr(),todayOps=(M()?.ops||[]).filter(o=>o.d===td&&o.s!=="out"&&!isFundKey(o.c)),today=todayOps.reduce((a,o)=>a+o.a,0);
   const sp=100-t.save-t.res,parts=[[sp/100,"#ffffff"],[t.res/100,"#c9bce6"],[t.save/100,"rgba(255,255,255,.45)"]];
   const recent=[...(M()?.ops||[])].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,5);
   return`<div class="hero"><div class="top">${wm}${msw()}</div>
-   <div class="hc"><button data-act="howLeft" style="border:0;background:none;color:inherit;padding:0"><div class="hl">Осталось на жизнь ⓘ</div><div class="num">${n0(left)}<i> ₸</i></div></button><br>
+   <div class="hc"><button data-act="howLeft" style="border:0;background:none;color:inherit;padding:0"><div class="hl">Осталось на траты ⓘ</div><div class="num">${n0(left)}<i> ₸</i></div></button><br>
     ${dl&&left>0?`<span class="pill glass">≈ ${n0(left/dl)} в день · ещё ${dl} ${plural(dl,"день","дня","дней")}</span>`:left<0?`<span class="pill glass">перерасход</span>`:""}</div>
    <div class="glass ringcard">${ring(parts)}<div>
     <div style="font-size:12px;opacity:.75;margin-bottom:2px">Делим ${sp}/${t.res}/${t.save}</div>
@@ -904,6 +937,7 @@ function newFundSheet(pre){
   const ppl=people(),st={own:"",g:pre||"save"},D=st.g==="debt";
   openSheet(`<div class="ttl"><b>${D?"Новый долг":"Новая копилка"}</b></div>
    <div class="field"><label for="nf_n">Название</label><input id="nf_n" placeholder="${D?"Например, Рассрочка Kaspi":"Например, Новый телефон"}" autocomplete="off"></div>
+   <div class="fl">Значок</div><div class="icg" id="nf_ic">${FUND_ICONS.map(x=>`<button type="button" data-nfi="${x}" class="${x===(D?"file":"jar")?"on":""}" aria-label="${x}">${I(x)}</button>`).join("")}</div>
    <button class="sw" id="nf_own" role="switch" aria-checked="false" ${D?"hidden":""}><span>Личная<small>из личных денег, видна обоим</small></span><i></i></button>
    <div id="nf_who" hidden><div class="fl" style="margin-bottom:5px">Чья</div><div class="chips" style="justify-content:flex-start">${(ppl.length?ppl:["Первый","Второй"]).map((p,i)=>`<button class="chip ${i?"":"on"}" data-who="${esc(p)}">${esc(p)}</button>`).join("")}</div></div>
    <div class="fl">Что это</div><div class="chips" style="justify-content:flex-start" id="nf_g"><button class="chip ${D?"":"on"}" data-g="save">Накопление</button><button class="chip" data-g="res">Резерв на траты</button><button class="chip ${D?"on":""}" data-g="debt">Долг</button></div>
@@ -913,7 +947,7 @@ function newFundSheet(pre){
    ${D?"":`<div class="field"><label for="nf_r">Ставка депозита, % годовых <span class="muted">(если есть)</span></label><input id="nf_r" inputmode="decimal" placeholder="14"></div>`}
    <div class="note" id="nf_calc">Взнос в месяц посчитается сам</div>
    <button class="btn w" id="nf_ok">Создать</button><button class="del" style="color:var(--muted)" id="nf_more">Сложнее: график платежей, валюта, ставка…</button>`,s=>{
-    const $=id=>s.querySelector("#"+id);
+    const $=id=>s.querySelector("#"+id);let icon="";s.querySelectorAll("[data-nfi]").forEach(b=>b.onclick=()=>{icon=b.dataset.nfi;s.querySelectorAll("[data-nfi]").forEach(x=>x.classList.toggle("on",x===b))});
     $("nf_own").onclick=()=>{const on=$("nf_own").getAttribute("aria-checked")!=="true";$("nf_own").setAttribute("aria-checked",on);$("nf_who").hidden=!on};
     s.querySelectorAll("[data-who]").forEach(b=>b.onclick=()=>{s.querySelectorAll("[data-who]").forEach(x=>x.classList.toggle("on",x===b))});
     s.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{st.g=b.dataset.g;s.querySelectorAll("[data-g]").forEach(x=>x.classList.toggle("on",x===b))});
@@ -924,7 +958,7 @@ function newFundSheet(pre){
     $("nf_ok").onclick=async()=>{const n=$("nf_n").value.trim(),t=parseNum($("nf_t").value),b=$("nf_b").value,h=parseNum($("nf_h").value),s0=shift(nowYm(),1);
       if(!n){toast("Введите название");return}if(!t||!b){toast("Укажите цель и месяц");return}if(b<s0){toast("Месяц уже прошёл");return}
       const own=$("nf_own").getAttribute("aria-checked")==="true"?(s.querySelector("[data-who].on")?.dataset.who||""):"";
-      const f={id:"",n,c:$("nf_c").value,p:"",cur:"KZT",rate:(s.querySelector("#nf_r")?.value||"").trim().replace(",","."),start:0,bal:h||null,bd:h?todayStr():"",fx:null,note:"",plan:{mode:"target",t,s:s0,b,h,g:st.g,...(own?{own}:{})}};
+      const f={id:"",n,c:$("nf_c").value,p:"",cur:"KZT",rate:(s.querySelector("#nf_r")?.value||"").trim().replace(",","."),start:0,bal:h||null,bd:h?todayStr():"",fx:null,note:"",plan:{mode:"target",t,s:s0,b,h,g:st.g,...(own?{own}:{}),...(icon?{icon}:{})}};
       $("nf_ok").disabled=true;try{const r=await api("setFund",f);f.id=r.id;funds.push(f);closeSheet();haptic("success");toast(`Создано · ${n0(fundMonthly(f))} в месяц`);render()}
       catch(e){haptic("error");toast("Не сохранилось. Проверьте интернет.");$("nf_ok").disabled=false}}})}
 function viewFund(id){
@@ -937,7 +971,7 @@ function viewFund(id){
   const hero=`<div class="hero"><div class="top">${back("funds","Копилки")}<button class="hbtn" data-act="fEdit">Изменить</button></div>
    <div class="hl" style="margin-top:12px">${debt?"Долг":"Копилка"} «${esc(f.n)}» · ${LAYERS[l].n.toLowerCase()}${p.own?" · личная, "+esc(p.own):""}</div>
    <div class="num" style="font-size:34px;margin:6px 0 10px">${debt?"осталось "+n0(left):money(val,f.cur).replace(" ₸","")}<i> ${f.cur==="USD"?"":"₸"}</i></div>
-   <div style="display:flex;gap:6px;flex-wrap:wrap">${debt?"":`<button class="pill glass" data-act="contrib" style="color:#fff;font:inherit;font-size:12.5px">+${n0(fundMonthly(f))} в месяц ✎</button>`}<span class="pill glass">${debt?(p.b?"закрыть до конца: "+MONTH_NAMES[Number(p.b.slice(5))-1].toLowerCase()+" "+p.b.slice(0,4):"срок не задан"):esc(fundSummary(f))}</span>${!debt?`<span class="pill glass">к концу ${planStartYear()} ≈ ${n0(fundProject(f,planStartYear()+"-12"))}</span>`:""}${!debt?`<button class="pill glass" data-act="rate" style="color:#fff;font:inherit;font-size:12.5px">${fundRate(f)?String(f.rate).replace(".",",")+"% годовых":"ставка не задана"} ✎</button>`:""}${f.p?`<span class="pill glass">${esc(f.p)}</span>`:""}</div>
+   <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="pill glass" data-act="icon" style="color:#fff;font:inherit;font-size:12.5px" aria-label="Значок">${I(fundIco(f))} ✎</button>${debt?"":`<button class="pill glass" data-act="contrib" style="color:#fff;font:inherit;font-size:12.5px">+${n0(fundMonthly(f))} в месяц ✎</button>`}<span class="pill glass">${debt?(p.b?"закрыть до конца: "+MONTH_NAMES[Number(p.b.slice(5))-1].toLowerCase()+" "+p.b.slice(0,4):"срок не задан"):esc(fundSummary(f))}</span>${!debt?`<span class="pill glass">к концу ${planStartYear()} ≈ ${n0(fundProject(f,planStartYear()+"-12"))}</span>`:""}${!debt?`<button class="pill glass" data-act="rate" style="color:#fff;font:inherit;font-size:12.5px">${fundRate(f)?String(f.rate).replace(".",",")+"% годовых":"ставка не задана"} ✎</button>`:""}${f.p?`<span class="pill glass">${esc(f.p)}</span>`:""}</div>
    <div class="hseg"><button data-fd="m" aria-pressed="${fdMode==="m"}">${MONTH_NAMES[mi]}</button><button data-fd="y" aria-pressed="${fdMode==="y"}">${debt?"Весь график":"План на год"}</button></div></div>`;
   let b="";
   if(fdMode==="m"){
@@ -945,8 +979,8 @@ function viewFund(id){
      <div class="wf"><span>${debt?"Платёж":"Взнос"} по плану</span><b>${n0(planIn)}</b></div>
      <div class="wf"><span>${debt?"Уже отдано":"Уже внесено"}</span><b>${n0(factIn)}${factIn>=planIn&&planIn?" ✓":""}</b></div>
      ${!debt&&fundRate(f)?`<div class="wf"><span>Доход по депозиту · ${String(f.rate).replace(".",",")}% годовых</span><b>+${n0(fundCalc(f).earned)} всего</b></div><div class="wf"><span>В следующем месяце прибавится</span><b>≈ +${n0(Math.max(0,val)*fundRate(f))}</b></div>`:""}
-     ${ev.map(e=>`<div class="wf"><span>${esc(e.n||"Трата")} по плану</span><b>−${n0(e.a)}</b></div>`).join("")}
-     ${outs.map(o=>`<div class="wf"><span>${esc(o.n)} · ${dShort(o.d)}</span><b>−${n0(o.a)}</b></div>`).join("")}
+     ${ev.map(e=>`<div class="wf"><span>${esc(e.n||"Трата")} по плану</span><b class="out">−${n0(e.a)}</b></div>`).join("")}
+     ${outs.map(o=>`<div class="wf"><span>${esc(o.n)} · ${dShort(o.d)}</span><b class="out">−${n0(o.a)}</b></div>`).join("")}
      ${planIn>factIn?`<button class="btn acc w" style="margin-top:10px" data-act="putin" data-k="${k}">${debt?"Записать платёж":"Записать взнос"} · ${n0(planIn-factIn)}</button>`:""}</div>
      ${fundNote(f)?`<div class="card note">${fundNote(f)}</div>`:""}`;
   }else{
@@ -1030,10 +1064,10 @@ function projCard(f){const Y=planStartYear(),rows=fundForecast(f,Y+"-12"),S=key=
    <div class="wf"><span>Сейчас лежит</span><b>${n0(now)}</b></div>
    <div class="wf"><span>Внесём</span><b>+${n0(S("inn"))}</b></div>
    <div class="wf"><span>Проценты по депозиту</span><b>+${n0(S("pr"))}</b></div>
-   ${S("out")?`<div class="wf"><span>Потратим из копилки</span><b>−${n0(S("out"))}</b></div>`:""}
+   ${S("out")?`<div class="wf"><span>Потратим из копилки</span><b class="out">−${n0(S("out"))}</b></div>`:""}
    <div class="wf" style="font-weight:600"><span>Будет в декабре ${Y}</span><b>${n0(end)}</b></div>
    <div class="sub" style="margin:12px 0 2px">По месяцам · взнос · проценты · остаток</div>
-   ${rows.map(x=>`<div class="ym"><span>${MONTH_NAMES[Number(x.k.slice(5))-1]} ${x.k.slice(0,4)}${x.out?`<small>трата −${n0(x.out)}</small>`:""}</span><b>${x.inn?"+"+n0(x.inn):"—"} · ${x.pr?"+"+n0(x.pr):"0"} · ${n0(x.v)}</b></div>`).join("")}</div>`}
+   ${rows.map(x=>`<div class="ym"><span>${MONTH_NAMES[Number(x.k.slice(5))-1]} ${x.k.slice(0,4)}${x.out?`<small>трата <span class="out">−${n0(x.out)}</span></small>`:""}</span><b>${x.inn?"+"+n0(x.inn):"—"} · ${x.pr?"+"+n0(x.pr):"0"} · ${n0(x.v)}</b></div>`).join("")}</div>`}
 
 /* ---------- Поездки (копилка с графиком) ---------- */
 function viewTrips(f){
@@ -1042,11 +1076,11 @@ function viewTrips(f){
   const sim=p.mode==="schedule"?fundSim(f,72):[],bal=ymk=>{const x=sim.find(z=>z.k===ymk);return x?x.b:null};
   const ev=p.mode==="schedule"?fundEvents(f,cur,cur):[],outs=(M()?.ops||[]).filter(o=>o.s==="out"&&o.f===f.id);
   const planIn=s.P[k]||0,factIn=s.byCat[k]||0;
-  const row=r=>{const b=bal(p.rep?cur.slice(0,4)+r.ym.slice(4):r.ym);return`<button class="gf" data-trip="${r.i}"><span class="dd">${MONTH_NAMES[Number(r.ym.slice(5))-1].slice(0,3)}<small>${p.rep?"кажд.":r.ym.slice(0,4)}</small></span><span>${esc(r.n||W)}<small>${b==null?"":b<0?`<span style="color:var(--bad)">не хватит ${n0(-b)}</span>`:"к этому месяцу хватит"}</small></span><b>${n0(r.a)}</b></button>`};
+  const row=r=>{const b=bal(p.rep?cur.slice(0,4)+r.ym.slice(4):r.ym);return`<button class="gf" data-trip="${r.i}"><span class="dd">${MONTH_NAMES[Number(r.ym.slice(5))-1].slice(0,3)}<small>${p.rep?"кажд.":r.ym.slice(0,4)}</small></span><span>${esc(r.n||W)}<small>${b==null?"":b<0?`<span style="color:var(--bad)">не хватит ${n0(-b)}</span>`:"к этому месяцу хватит"}</small></span><b class="out">${n0(r.a)}</b></button>`};
   let b;
   if(fdMode==="m")b=`<div class="card"><h4>${MONTH_NAMES[mi]}<span>по плану</span></h4>
      <div class="wf"><span>Взнос по плану</span><b>${n0(planIn)}</b></div><div class="wf"><span>Уже внесено</span><b>${n0(factIn)}${factIn>=planIn&&planIn?" ✓":""}</b></div>
-     ${ev.map(e=>`<div class="wf"><span>${esc(e.n||W)}</span><b>−${n0(e.a)}</b></div>`).join("")}${outs.map(o=>`<div class="wf"><span>${esc(o.n)} · ${dShort(o.d)}</span><b>−${n0(o.a)}</b></div>`).join("")}
+     ${ev.map(e=>`<div class="wf"><span>${esc(e.n||W)}</span><b class="out">−${n0(e.a)}</b></div>`).join("")}${outs.map(o=>`<div class="wf"><span>${esc(o.n)} · ${dShort(o.d)}</span><b class="out">−${n0(o.a)}</b></div>`).join("")}
      ${planIn>factIn?`<button class="btn acc w" style="margin-top:10px" data-act="putin" data-k="${k}">Записать взнос · ${n0(planIn-factIn)}</button>`:""}</div>
     <div class="card"><h4>${trip?"Ближайшие поездки":"Ближайшие платежи"}<span>${pay.length}</span></h4>${pay.filter(r=>p.rep||r.ym>=cur).slice(0,3).map(row).join("")||`<div class="note">Пока ничего. Нажми «+ ${W}».</div>`}</div>`;
   else b=projCard(f)+`<div class="card"><h4>${trip?"Все поездки":"Все платежи"}<span>${n0(pay.reduce((a,r)=>a+r.a,0))}${p.rep?" в год":""}</span></h4>${pay.map(row).join("")||`<div class="note">Пока ничего. Нажми «+ ${W}».</div>`}</div>
@@ -1054,7 +1088,7 @@ function viewTrips(f){
   return`<div class="hero"><div class="top">${back("funds","Копилки")}<button class="hbtn" data-act="tripNew">+ ${W}</button></div>
    <div class="hl" style="margin-top:12px">Копилка «${esc(f.n)}»${p.own?" · личная, "+esc(p.own):""}</div>
    <div class="num" style="font-size:34px;margin:6px 0 10px">${n0(fundValue(f))}<i> ₸</i></div>
-   <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill glass">+${n0(fundMonthly(f))} в месяц</span><span class="pill glass">${pay.length} ${trip?plural(pay.length,"поездка","поездки","поездок"):plural(pay.length,"платёж","платежа","платежей")}</span>${fundNote(f)?`<span class="pill glass">${fundNote(f)}</span>`:""}<button class="pill glass" data-act="rate" style="color:#fff;font:inherit;font-size:12.5px">${fundRate(f)?String(f.rate).replace(".",",")+"% годовых":"ставка не задана"} ✎</button></div>
+   <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="pill glass" data-act="icon" style="color:#fff;font:inherit;font-size:12.5px" aria-label="Значок">${I(fundIco(f))} ✎</button><span class="pill glass">+${n0(fundMonthly(f))} в месяц</span><span class="pill glass">${pay.length} ${trip?plural(pay.length,"поездка","поездки","поездок"):plural(pay.length,"платёж","платежа","платежей")}</span>${fundNote(f)?`<span class="pill glass">${fundNote(f)}</span>`:""}<button class="pill glass" data-act="rate" style="color:#fff;font:inherit;font-size:12.5px">${fundRate(f)?String(f.rate).replace(".",",")+"% годовых":"ставка не задана"} ✎</button></div>
    <div class="hseg"><button data-fd="m" aria-pressed="${fdMode==="m"}">${MONTH_NAMES[mi]}</button><button data-fd="y" aria-pressed="${fdMode==="y"}">${trip?"Все поездки":"Все платежи"}</button></div></div>
    <div class="body">${b}<button class="addc" data-act="fEdit">Другие настройки копилки</button></div>`;
 }
@@ -1076,21 +1110,21 @@ function tripSheet(f,i){
 function viewGiftsN(f){
   if(!gifts)return`<div class="hero"><div class="top">${back("funds","Копилки")}</div></div><div class="body"><div class="empty">Список подарков пока недоступен: нужно обновить код сервера.</div></div>`;
   const mm=Number(cur.slice(5)),t=giftTotals(),k="fund:"+f.id,s=sums(cur);
-  const list=gifts.filter(g=>inMonth(g,mm)).sort(byDay),tot=list.filter(g=>!isPersonalGift(g)).reduce((a,g)=>a+g.a,0);
-  const gRow=g=>`<button class="gf" data-g="${esc(g.id)}"><span class="dd">${g.r==="month"?"∞":g.d||"·"}<small>${g.r==="month"?"мес":g.m?MONTH_NAMES[g.m-1].slice(0,3):""}</small></span><span>${esc(g.n)}${isPersonalGift(g)?`<span class="tagp me">из личных</span>`:""}${g.f?`<span class="tagp bad">уточнить</span>`:""}<small>${esc(g.o||"")}${g.c?" · "+esc(g.c):""}</small></span><b>${n0(g.a)}</b></button>`;
+  const list=gifts.filter(g=>inMonth(g,mm)).sort(byDay),listC=list.filter(g=>!isPersonalGift(g)),tot=listC.reduce((a,g)=>a+g.a,0);
+  const gRow=g=>`<button class="gf" data-g="${esc(g.id)}"><span class="dd">${g.r==="month"?"каж.":g.d||"·"}<small>${g.r==="month"?"мес":g.m?MONTH_NAMES[g.m-1].slice(0,3):""}</small></span><span>${esc(g.n)}${isPersonalGift(g)?`<span class="tagp me">из личных</span>`:""}${g.f?`<span class="tagp bad">уточнить</span>`:""}<small>${esc(g.o||"")}${g.c?" · "+esc(g.c):""}</small></span><b class="out">${n0(g.a)}</b></button>`;
   let b;
   if(gMode==="m")b=`<div class="card"><h4>${MONTH_NAMES[mm-1]}<span>по плану</span></h4>
      <div class="wf"><span>Взнос в копилку</span><b>+${n0(s.P[k]||0)}${(s.byCat[k]||0)>=(s.P[k]||0)&&s.P[k]?" ✓":""}</b></div>
-     <div class="wf"><span>Подарки из копилки</span><b>−${n0(tot)}</b></div>
+     <div class="wf"><span>Подарки из копилки</span><b class="out">−${n0(tot)}</b></div>
      <div class="wf"><span>В копилке сейчас</span><b>${n0(fundValue(f))}</b></div></div>
-    <div class="card"><h4>Что запланировано<span>${list.length} ${plural(list.length,"подарок","подарка","подарков")}</span></h4>${list.length?list.map(gRow).join(""):`<div class="note">В этом месяце подарков нет.</div>`}</div>`;
+    <div class="card"><h4>Из копилки<span>${listC.length} ${plural(listC.length,"подарок","подарка","подарков")}</span></h4>${listC.length?listC.map(gRow).join(""):`<div class="note">В этом месяце подарков из копилки нет.</div>`}</div>`;
   else{const monthly=gifts.filter(g=>g.r==="month");b=projCard(f)+`<div class="card"><h4>Подарки по месяцам<span>${n0(t.year)} в год${t.once?" · разовые "+n0(t.once):""}</span></h4>`;
     let mx=0;const M12=[...Array(12)].map((_,i)=>{const l=gifts.filter(g=>g.r!=="month"&&g.m===i+1).sort(byDay);const v=l.filter(g=>!isPersonalGift(g)).reduce((a,g)=>a+g.a,0)+monthly.reduce((a,g)=>a+g.a,0);mx=Math.max(mx,v);return{l,v}});
-    b+=M12.map((x,i)=>`<div class="ym ${x.v===mx&&mx?"hot":""}"><span>${MONTH_NAMES[i]}<small>${x.l.map(g=>esc(g.n)).join(", ")||"—"}</small></span><b>${n0(x.v)}</b></div>`).join("")+`</div>`;
+    b+=M12.map((x,i)=>{const c=x.l.filter(g=>!isPersonalGift(g));return c.length?`<details class="ym"><summary><span>${MONTH_NAMES[i]}<small>${c.length} ${plural(c.length,"подарок","подарка","подарков")} ▾</small></span><b class="out">${n0(x.v)}</b></summary><div class="gl">${c.map(g=>`<div><span>${esc(g.n)}${g.d?" · "+g.d+" "+MONTH_GEN[i]:""}</span><b>${n0(g.a)}</b></div>`).join("")}</div></details>`:`<div class="ym"><span>${MONTH_NAMES[i]}<small>—</small></span><b${x.v?' class="out"':""}>${x.v?n0(x.v):"—"}</b></div>`}).join("")+`</div>`;
     const rest=gifts.filter(g=>g.r==="month"||!g.m).sort(byDay);if(rest.length)b+=`<div class="card"><h4>Каждый месяц и без даты</h4>${rest.map(gRow).join("")}</div>`}
   return`<div class="hero"><div class="top">${back("funds","Копилки")}<button class="hbtn" data-act="gNew">+ Подарок</button></div>
    <div class="hl" style="margin-top:12px">Копилка «${esc(f.n)}»</div><div class="num" style="font-size:34px;margin:6px 0 10px">${n0(fundValue(f))}<i> ₸</i></div>
-   <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill glass">+${n0(fundMonthly(f))} в месяц</span><span class="pill glass">${n0(t.year)} в год</span><button class="pill glass" data-act="rate" style="color:#fff;font:inherit;font-size:12.5px">${fundRate(f)?String(f.rate).replace(".",",")+"% годовых":"ставка не задана"} ✎</button></div>
+   <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="pill glass" data-act="icon" style="color:#fff;font:inherit;font-size:12.5px" aria-label="Значок">${I(fundIco(f))} ✎</button><span class="pill glass">+${n0(fundMonthly(f))} в месяц</span><span class="pill glass">${n0(t.year)} в год</span><button class="pill glass" data-act="rate" style="color:#fff;font:inherit;font-size:12.5px">${fundRate(f)?String(f.rate).replace(".",",")+"% годовых":"ставка не задана"} ✎</button></div>
    <div class="hseg"><button data-gm="m" aria-pressed="${gMode==="m"}">${MONTH_NAMES[mm-1]}</button><button data-gm="y" aria-pressed="${gMode==="y"}">План на год</button></div></div>
    <div class="body">${b}${personalGiftsCard(gRow)}</div>`;
 }
@@ -1111,7 +1145,7 @@ function giftSheet(g){gEdit=g;openSheet(giftForm().replace(/<div class="card"[^>
   $("g_save").onclick=async()=>{const g={id:gEdit.id,n:$("g_n").value.trim(),o:$("g_o").value.trim(),r:$("g_r").value,d:null,m:null,a:parseNum(a.value),c:$("g_c").value.trim(),f:$("g_f").checked,p:$("g_p").checked};
     if(!g.n){toast("Кому подарок?");return}if(g.r!=="month"){const d=parseNum($("g_d").value);g.d=d>=1&&d<=31?d:null;g.m=Number($("g_m").value)||null}
     const btn=$("g_save");btn.disabled=true;btn.textContent="Сохраняю…";
-    try{const r=await api("setGift",g);g.id=r.id;const i=gifts.findIndex(x=>x.id===g.id);if(i>=0)gifts[i]=g;else gifts.push(g);gEdit=null;closeSheet();haptic("success");toast("Сохранено");rerenderKeepScroll()}
+    try{const r=await api("setGift",{...g,o:keepText(g.o),c:keepText(g.c)});g.id=r.id;const i=gifts.findIndex(x=>x.id===g.id);if(i>=0)gifts[i]=g;else gifts.push(g);gEdit=null;closeSheet();haptic("success");toast("Сохранено");rerenderKeepScroll()}
     catch(e){haptic("error");toast("Не сохранилось. Проверьте интернет.");btn.disabled=false;btn.textContent="Сохранить"}};
   const del=$("g_del");if(del){let armed=false;del.onclick=async()=>{if(!armed){armed=true;del.textContent="Точно удалить?";return}
     const id=gEdit.id;gifts=gifts.filter(x=>x.id!==id);gEdit=null;closeSheet();rerenderKeepScroll();await save("deleteGift",{id});toast("Удалено")}}})}
@@ -1382,6 +1416,113 @@ const _renderBase=render;
 render=function(){_renderBase();applyFold()};
 document.addEventListener("click",e=>{const g=e.target.closest("#view .gh[data-fold]");if(!g)return;const k=g.dataset.fold;folded.has(k)?folded.delete(k):folded.add(k);
   try{localStorage.setItem("eks_fold",JSON.stringify([...folded]))}catch(x){}applyFold()},true);
+
+/* ================= 22 ================= */
+/* Текст вида «8 марта» таблица превращает в дату — сохраняем его как текст, а пришедшие даты показываем по-человечески */
+const keepText=v=>typeof v==="string"&&/^\s*\d{1,2}(\s*[.\/-]\s*\d{1,2}([.\/-]\d{2,4})?|\s+[а-яёa-z]+)\s*$/i.test(v)?"'"+v:v;
+const _ingest22=ingest;
+ingest=function(d,q){try{for(const g of d?.gifts||[])for(const key of["o","c","n"]){let v=g[key];if(typeof v!=="string")continue;if(v.startsWith("'"))v=v.slice(1);
+  if(/^\d{4}-\d{2}-\d{2}T/.test(v)){const dt=new Date(v);if(!isNaN(dt))v=dt.toLocaleDateString("ru-RU",{day:"numeric",month:"long",timeZone:"Asia/Almaty"})}g[key]=v}}catch(e){}
+  return _ingest22(d,q)};
+
+/* Личные подарки — только напоминание: в месяце — подарки этого месяца, в году — все */
+personalGiftsCard=function(gRow){
+  const ppl=(T()?.people||[]).map(x=>(x||"").trim());
+  if(!ppl[0]||!ppl[1])return`<div class="card"><h4>Личные подарки<span>друг другу</span></h4><div class="note">Чтобы подарки друг другу считались из личных денег, впишите ваши имена в «Настройках».</div><button class="btn small" data-act="settings" style="margin-top:8px">Открыть настройки</button></div>`;
+  const mm=Number(cur.slice(5)),all=(gifts||[]).filter(isPersonalGift).sort(byDay),list=gMode==="m"?all.filter(g=>inMonth(g,mm)):all;
+  return`<div class="card"><h4>Личные подарки<span>${gMode==="m"?MONTH_NAMES[mm-1].toLowerCase():"весь год"} · напоминание</span></h4>
+   ${list.map(gRow).join("")||`<div class="note">${gMode==="m"?"В этом месяце личных подарков нет.":"Пока нет. Добавьте подарок и поставьте галочку «Дарим друг другу»."}</div>`}
+   <div class="note" style="margin-top:8px">Покупаются из личных денег, не из копилки.</div></div>`};
+
+/* ---------- Значки копилок ---------- */
+const FUND_ICONS=["jar","pillow","trend","home","building","car","plane","gift","heart","book","star","file"];
+function fundIco(f){const p=fundPlan(f)||{};if(p.icon)return p.icon;if(p.mode==="gifts")return"gift";if(p.mode==="schedule"||f.c==="trip")return"plane";
+  if(f.c==="saving")return"pillow";if(f.c==="snp")return"trend";return fundLayer(f)==="debt"?"file":"jar"}
+function iconSheet(f){if(!f)return;openSheet(`<div class="ttl"><b>${esc(f.n)}</b><small>значок</small></div><div class="icg">${FUND_ICONS.map(x=>`<button type="button" data-ico="${x}" class="${fundIco(f)===x?"on":""}" aria-label="${x}">${I(x)}</button>`).join("")}</div>`,
+  sh=>sh.querySelectorAll("[data-ico]").forEach(b=>b.onclick=()=>{closeSheet();saveFundFresh(f.id,g=>{g.plan.icon=b.dataset.ico},"Сохранено на сервере ✓")}))}
+document.addEventListener("click",e=>{const a=e.target.closest('[data-act="icon"]');if(!a||!sub||!sub.startsWith("fund:"))return;e.stopPropagation();iconSheet(fundById(sub.slice(5)))},true);
+
+/* ---------- Кольцо из отрезков: поездки и подарки ---------- */
+/* отрезок = ближайшая поездка (или месяц с подарками); заливка — насколько остатка на конец месяца хватает, по очереди */
+function segFill(f,bal){const ev=fundEvents(f,shift(cur,1),shift(cur,12)).slice(0,12);let c=0;
+  return ev.map(x=>{const fill=x.a?Math.max(0,Math.min(1,(bal-c)/x.a)):1;c+=x.a;return{...x,fill}})}
+function segRing(fills,col){const r=26,c=2*Math.PI*r,n=fills.length,gap=n>1?Math.min(4,c/n*.3):0,seg=c/n-gap;
+  return`<svg viewBox="0 0 62 62" aria-hidden="true">${fills.map((fl,i)=>{const off=(-i*c/n).toFixed(2),L=seg*fl;
+    return`<circle cx="31" cy="31" r="${r}" fill="none" stroke="var(--soft)" stroke-width="7" stroke-dasharray="${seg.toFixed(2)} ${(c-seg).toFixed(2)}" stroke-dashoffset="${off}"/>`+(L>.5?`<circle cx="31" cy="31" r="${r}" fill="none" stroke="${col}" stroke-width="7" stroke-dasharray="${L.toFixed(2)} ${(c-L).toFixed(2)}" stroke-dashoffset="${off}"/>`:"")}).join("")}</svg>`}
+fundCard=function(f){const l=fundLayer(f),p=fundPlan(f)||{},m=fundMonth(f,cur),debt=l==="debt",own=p.own;
+  const bal=m.bal==null?fundValue(f):m.bal,left=Math.max(0,(p.t||0)-bal);
+  const seg=!debt&&(p.mode==="gifts"||p.mode==="schedule")?segFill(f,bal):null,hasSeg=seg&&seg.length;
+  const pc=hasSeg?seg[0].fill:p.t&&!seg?Math.min(1,bal/p.t):null;
+  const noRate=!debt&&!fundRate(f)?" · ставка не задана":"";
+  const line=debt?`платёж ${n0(fundIn(f,cur))} · осталось ${n0(left)}`:m.now?`сейчас лежит${fundRate(f)?" · "+String(f.rate).replace(".",",")+"%":noRate}`:m.past?"прошлый месяц — показан текущий остаток":`+${n0(m.inn)} взнос${m.pr?` · +${n0(m.pr)} проценты`:""}${m.out?` · <span class="out">−${n0(m.out)}</span> траты`:""}${noRate}`;
+  const nxt=hasSeg?`<small>дальше: ${esc(p.mode==="gifts"?"подарки":seg[0].n||"поездка")}, ${MONTH_NAMES[Number(seg[0].ym.slice(5))-1].toLowerCase()} · <span class="out">${n0(seg[0].a)}</span></small>`:"";
+  return`<button class="fund" data-fund="${esc(f.id)}"><span class="ringwrap">${hasSeg?segRing(seg.map(x=>x.fill),`var(--${l})`):fundRing(pc??0,`var(--${l})`)}<span class="rc">${I(fundIco(f))}${pc!=null?`<em>${Math.round(pc*100)}%</em>`:""}</span></span>
+   <span class="t"><b>${esc(f.n)}${own?`<span class="tagp me">личная · ${esc(own)}</span>`:""}</b><em>${debt?"осталось "+n0(left):n0(bal)+" ₸"}</em><small>${line}</small>${nxt}</span></button>`};
+
+/* ---------- Транспорт — у каждого свой ---------- */
+(()=>{const i=CATS.findIndex(c=>c.id==="auto");if(i<0||CAT.auto1)return;CATS[i].hidden=1;CATS[i].n="Транспорт (старые записи)";
+  const mk=id=>({id,n:"Транспорт",g:"want",d:"Такси, автобус — из своих",pers:1});const a1=mk("auto1"),a2=mk("auto2");CATS.splice(i+1,0,a1,a2);CAT.auto1=a1;CAT.auto2=a2;
+  for(const x of BASE_NAMES)if(x[1]==="auto")x[1]="auto1"})();
+const _applyPeople22=applyPeople;
+applyPeople=function(){_applyPeople22();const p=T()?.people||[];CAT.auto1.n="Транспорт — "+(p[0]||"первый");CAT.auto2.n="Транспорт — "+(p[1]||"второй")};
+const TRL={а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"e",ж:"zh",з:"z",и:"i",й:"i",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"h",ц:"c",ч:"ch",ш:"sh",щ:"sh",ы:"y",э:"e",ю:"yu",я:"ya"};
+const latName=s=>String(s||"").toLowerCase().replace(/[а-яё]/g,c=>TRL[c]||"").replace(/[^a-z]/g,"");
+function myIdx(){const p=T()?.people||[];if(!me?.name)return-1;const m=latName(me.name).slice(0,4);return m?p.findIndex(x=>x&&latName(x).slice(0,4)===m):-1}
+const isTr=c=>c==="auto"||c==="auto1"||c==="auto2";
+const myAuto=()=>myIdx()===1?"auto2":"auto1";
+const _popN22=popularNames;popularNames=function(){return _popN22().map(([n,c])=>[n,isTr(c)?myAuto():c])};
+const _allN22=allNames;allNames=function(){return _allN22().map(([n,c])=>[n,isTr(c)?myAuto():c])};
+const _say22=parseSay;parseSay=function(t){const r=_say22(t);if(r.hit&&isTr(r.hit[1]))r.hit=[r.hit[0]===CAT.auto.n?"Такси":r.hit[0],myAuto()];return r};
+/* Один раз: сумма «Транспорт» делится пополам между двумя */
+let trDone=false;
+async function splitTransport(){
+  if(trDone||!years?.template||serverOld)return;const t=T();
+  const own=Object.keys(months).filter(k=>hasOwn(k)&&months[k].plan.auto!=null),has=!!t.cats&&t.cats.auto!=null;
+  if(!has&&!own.length){trDone=true;return}trDone=true;
+  const put=(o,v)=>{v=Number(v)||0;delete o.auto;if(v){const h=Math.round(v/2/1000)*1000;o.auto1=(o.auto1||0)+h;o.auto2=(o.auto2||0)+v-h}};
+  try{if(has){put(t.cats,t.cats.auto);await api("setYear",{year:"template",data:t})}
+    const out={};for(const k of own){const cats=planCats(k);put(cats,months[k].plan.auto);out[k]={plan:cats,incomes:planInc(k)}}
+    if(Object.keys(out).length){const d=await api("applyYear",{months:out});ingest(d,true)}
+    render();toast("Транспорт теперь у каждого свой — сумма поделена пополам")}catch(e){trDone=false}}
+const _load22=load;
+load=async function(silent){await _load22(silent);try{await splitTransport()}catch(e){}};
+
+/* ---------- Траты: галочками выбираешь, что считать; «Главная» показывает то же самое ---------- */
+let spendOff=new Set(["flat","parents"]);try{const v=localStorage.getItem("eks_spoff");if(v)spendOff=new Set(JSON.parse(v))}catch(e){}
+let spendOpen=false;try{spendOpen=localStorage.getItem("eks_spopen")==="1"}catch(e){}
+function spendAll(k){const s=sums(k),P=s.P;
+  const vis=g=>CATS.filter(c=>c.g===g&&!c.off&&!c.auto&&(!c.hidden||P[c.id]||s.byCat[c.id])&&!byFund(c.id,P)&&(P[c.id]||s.byCat[c.id]));
+  return[...vis("need"),...vis("want")].map(c=>({c,f:s.byCat[c.id]||0,l:P[c.id]||0,on:!spendOff.has(c.id)}))}
+function spendTot(k){const it=spendAll(k).filter(x=>x.on);return{f:it.reduce((a,x)=>a+x.f,0),l:it.reduce((a,x)=>a+x.l,0)}}
+function spendLeft(){const t=spendTot(cur);return t.l-t.f}
+spendItems=function(){return spendAll(cur).filter(x=>x.on&&x.f>0)};
+viewSpend=function(){
+  const all=spendAll(cur),items=all.filter(x=>x.on&&x.f>0),W=Math.min(480,window.innerWidth)-24,H=Math.round(W*1.0),bub=packBubbles(items,W,H);
+  const tt=spendTot(cur),on=all.filter(x=>x.on).length;
+  const most=[...items].sort((a,b)=>b.f-a.f)[0],near=[...items].filter(x=>x.l).sort((a,b)=>b.f/b.l-a.f/a.l)[0];
+  const row=x=>{const col=LAYERS[layerOf(x.c.id)].c;return`<div class="spr ${x.on?"":"off"}"><label class="ck"><input type="checkbox" data-spoff="${x.c.id}" ${x.on?"checked":""} aria-label="Считать ${esc(x.c.n)}"><i></i></label>
+    <button data-cat="${x.c.id}"><span>${esc(x.c.n)}</span><b>${n0(x.f)}<i> / ${n0(x.l)}</i></b><span class="tr"><i style="width:${x.l?Math.min(100,x.f/x.l*100):x.f?100:0}%;background:${x.l&&x.f>x.l?"var(--bad)":col}"></i></span></button></div>`};
+  const grp=(t,list)=>list.length?`<div class="sub" style="margin:10px 0 2px">${t}</div>${list.map(row).join("")}`:"";
+  return`<div class="hero" style="padding-bottom:36px"><div class="top"><span class="pill glass">Траты</span>${msw()}</div>
+   <div style="text-align:center;font-size:11.5px;opacity:.75;margin-top:10px">Размер — сколько потрачено · дуга — сколько из плана ушло</div>
+   ${bub.length?`<div class="bubs" style="height:${H}px">${bub.map(b=>{const u=b.l?b.f/b.l:1,rr=46,c=2*Math.PI*rr,d=b.r*2;
+     return`<button class="bub" data-cat="${b.c.id}" style="left:${b.x-b.r}px;top:${b.y-b.r}px;width:${d}px;height:${d}px"><svg class="arc" viewBox="0 0 100 100"><circle cx="50" cy="50" r="${rr}" fill="none" stroke="${u>=1?"#ffb4a8":"#fff"}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(c*Math.min(1,u)).toFixed(1)} ${c.toFixed(1)}"/></svg>${d>=74?I(icoOf(b.c.id)):""}<span>${esc(d<80?b.c.n.split(" ")[0]:b.c.n)}</span><b>${tys(b.f)}</b></button>`}).join("")}</div>`:`<div class="empty" style="color:#fff;opacity:.8;padding:60px 0">Трат в этом месяце пока нет</div>`}</div>
+  <div class="body"><div class="h"><span>Потрачено из плана</span><span class="muted" style="font-weight:400;font-size:13px">осталось ${n0(tt.l-tt.f)}</span></div>
+   <div class="num" style="font-size:32px;padding:0 4px">${n0(tt.f)}<i> / ${n0(tt.l)}</i></div>
+   ${items.length?`<div class="mini"><div><small>Больше всего</small><b>${esc(most.c.n)}</b></div><div><small>${near&&near.f>=near.l?"План исчерпан":"Ближе к плану"+(near?" · "+pct(near.f/near.l):"")}</small><b>${near?esc(near.c.n):"—"}</b></div></div>`:""}
+   <div class="card"><button class="sph" data-act="spList" aria-expanded="${spendOpen}"><span>Что считаем<small>${on} из ${all.length} статей · галочкой убрать или вернуть</small></span><span class="chev">${spendOpen?"▴":"▾"}</span></button>
+    ${spendOpen?grp("Обязательства",all.filter(x=>x.c.g==="need"))+grp("Жизнь · вместе",all.filter(x=>x.c.g==="want"&&!x.c.pers))+grp("Личное",all.filter(x=>x.c.g==="want"&&x.c.pers)):""}</div>
+   <div class="note" style="padding:0 4px">Те же суммы, что в «Плане»: обязательства и жизнь. Копилки, резервы и долги сюда не входят. Число «Осталось» на «Главной» считается по этим же галочкам.</div></div>`};
+document.addEventListener("click",e=>{const a=e.target.closest('[data-act="spList"]');if(!a)return;e.stopPropagation();spendOpen=!spendOpen;try{localStorage.setItem("eks_spopen",spendOpen?"1":"0")}catch(x){}rerenderKeepScroll()},true);
+document.addEventListener("change",e=>{const i=e.target.closest("[data-spoff]");if(!i)return;const id=i.dataset.spoff;if(i.checked)spendOff.delete(id);else spendOff.add(id);
+  try{localStorage.setItem("eks_spoff",JSON.stringify([...spendOff]))}catch(x){}rerenderKeepScroll()});
+/* «Как считается» на «Главной» */
+document.addEventListener("click",e=>{const a=e.target.closest('[data-act="howLeft"]');if(!a)return;e.stopPropagation();
+  const s=sums(cur),tt=spendTot(cur),offs=spendAll(cur).filter(x=>!x.on);
+  openSheet(`<div class="ttl"><b>Как считается</b></div>
+   <div class="card" style="background:var(--soft)"><h4>Траты по плану<span>${spendAll(cur).filter(x=>x.on).length} статей</span></h4><div class="wf"><span>Заложено на месяц</span><b>${n0(tt.l)}</b></div><div class="wf"><span>Уже потрачено</span><b class="out">−${n0(tt.f)}</b></div><div class="wf" style="font-weight:600"><span>Осталось</span><b>${n0(tt.l-tt.f)}</b></div></div>
+   <div class="card" style="background:var(--soft)"><h4>Не входит сюда</h4>${offs.map(x=>`<div class="wf"><span>${esc(x.c.n)}</span><b>${n0(x.f)} из ${n0(x.l)}</b></div>`).join("")}${s.plan.debt||s.fact.debt?`<div class="wf"><span>Долги</span><b>${n0(s.fact.debt)} из ${n0(s.plan.debt)}</b></div>`:""}<div class="wf"><span>Резервы и копилки</span><b>${n0(s.putF)} из ${n0(s.putP)}</b></div></div>
+   <div class="note">Это то же число, что во вкладке «Траты». Какие статьи считать — галочками там же.</div><button class="btn w" id="hlGo">Открыть «Траты»</button>`,sh=>{sh.querySelector("#hlGo").onclick=()=>{closeSheet();spendOpen=true;go("spend")}})},true);
 
 
 document.getElementById("view").innerHTML=loadingHtml();

@@ -317,6 +317,8 @@ details.ym .gl span{min-width:0}
 .seglg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:11px;opacity:.7}
 .seglg span{display:inline-flex;align-items:center;gap:4px}
 .seglg svg.ico{width:12px;height:12px}
+.ringwrap .rc svg.ico{color:inherit!important}
+.ringwrap .rc em{color:var(--fg)}
 
 </style>
 </head>
@@ -325,7 +327,7 @@ details.ym .gl span{min-width:0}
 <div class="app"><main id="view"></main></div>
 <nav class="tabs"><div class="in"><button data-tab="home"><svg aria-hidden="true"><use href="#i-home"/></svg>Главная</button><button data-tab="spend"><svg aria-hidden="true"><use href="#i-pie"/></svg>Траты</button><button data-tab="add" class="add"><svg aria-hidden="true"><use href="#i-plus"/></svg>Записать</button><button data-tab="plan"><svg aria-hidden="true"><use href="#i-list"/></svg>План</button><button data-tab="funds"><svg aria-hidden="true"><use href="#i-jar"/></svg>Копилки</button></div></nav>
 <script>
-const APP_VERSION="2026-11-29.26";
+const APP_VERSION="2026-11-29.27";
 (async()=>{try{const r=await fetch("./version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
  if(v&&v!==APP_VERSION){let k;try{k=sessionStorage.getItem("eks_reload")}catch(e){}
   if(k===v)return;try{sessionStorage.setItem("eks_reload",v)}catch(e){}
@@ -713,7 +715,7 @@ function msw(){const[y,m]=cur.split("-").map(Number);return`<div class="msw"><bu
 const back=(to,label)=>`<button class="hbtn" data-act="back" data-to="${to}">‹ ${label}</button>`;
 function ring(parts,size=76,w=9){const r=(size-w)/2-1,c=2*Math.PI*r,cx=size/2;let o=0;
   return`<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="${w}"/>${parts.map(([f,col])=>{const g=Math.max(0,c*f-3),el=`<circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-dasharray="${g.toFixed(1)} ${c.toFixed(1)}" stroke-dashoffset="${(-o).toFixed(1)}"/>`;o+=c*f;return el}).join("")}</svg>`}
-function fundRing(p,col){const r=26,c=2*Math.PI*r;return`<svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="${r}" fill="none" stroke="var(--soft)" stroke-width="7"/>${p>0?`<circle cx="31" cy="31" r="${r}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(c*Math.min(1,p)).toFixed(1)} ${c.toFixed(1)}"/>`:""}</svg>`}
+function fundRing(p,col){const r=26,c=2*Math.PI*r;return`<svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="${r}" fill="none" stroke="var(--soft)" stroke-width="7"/>${p>=.02?`<circle cx="31" cy="31" r="${r}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(c*Math.min(1,p)).toFixed(1)} ${c.toFixed(1)}"/>`:""}</svg>`}
 
 /* ---------- Bottom sheet ---------- */
 let sheetBind=null;
@@ -1480,7 +1482,7 @@ fundCard=function(f){const l=fundLayer(f),p=fundPlan(f)||{},m=fundMonth(f,cur),d
   const noRate=!debt&&!fundRate(f)?" · ставка не задана":"";
   const line=debt?`платёж ${n0(fundIn(f,cur))} · осталось ${n0(left)}`:m.now?`сейчас лежит${fundRate(f)?" · "+String(f.rate).replace(".",",")+"%":noRate}`:m.past?"прошлый месяц — показан текущий остаток":`+${n0(m.inn)} взнос${m.pr?` · +${n0(m.pr)} проценты`:""}${m.out?` · <span class="out">−${n0(m.out)}</span> траты`:""}${noRate}`;
   const nxt=hasSeg?`<small>дальше: ${esc(p.mode==="gifts"?"подарки":seg[0].n||"поездка")}, ${MONTH_NAMES[Number(seg[0].ym.slice(5))-1].toLowerCase()} · <span class="out">${n0(seg[0].a)}</span></small>`:"";
-  return`<button class="fund" data-fund="${esc(f.id)}"><span class="ringwrap">${hasSeg?segRing(seg.map(x=>x.fill),`var(--${l})`):fundRing(pc??0,`var(--${l})`)}<span class="rc">${I(fundIco(f))}${pc!=null?`<em>${Math.round(pc*100)}%</em>`:""}</span></span>
+  return`<button class="fund" data-fund="${esc(f.id)}"><span class="ringwrap">${hasSeg?segRing(seg.map(x=>x.fill),`var(--${l})`):fundRing(pc??0,`var(--${l})`)}<span class="rc" style="color:var(--${l})">${I(fundIco(f))}${pc!=null?`<em>${Math.round(pc*100)}%</em>`:""}</span></span>
    <span class="t"><b>${esc(f.n)}${own?`<span class="tagp me">личная · ${esc(own)}</span>`:""}</b><em>${debt?"осталось "+n0(left):n0(bal)+" ₸"}</em><small>${line}</small>${nxt}</span></button>`};
 
 /* ---------- Транспорт — у каждого свой ---------- */

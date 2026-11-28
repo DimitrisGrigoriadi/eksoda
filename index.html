@@ -325,7 +325,7 @@ details.ym .gl span{min-width:0}
 <div class="app"><main id="view"></main></div>
 <nav class="tabs"><div class="in"><button data-tab="home"><svg aria-hidden="true"><use href="#i-home"/></svg>Главная</button><button data-tab="spend"><svg aria-hidden="true"><use href="#i-pie"/></svg>Траты</button><button data-tab="add" class="add"><svg aria-hidden="true"><use href="#i-plus"/></svg>Записать</button><button data-tab="plan"><svg aria-hidden="true"><use href="#i-list"/></svg>План</button><button data-tab="funds"><svg aria-hidden="true"><use href="#i-jar"/></svg>Копилки</button></div></nav>
 <script>
-const APP_VERSION="2026-11-29.25";
+const APP_VERSION="2026-11-29.26";
 (async()=>{try{const r=await fetch("./version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
  if(v&&v!==APP_VERSION){let k;try{k=sessionStorage.getItem("eks_reload")}catch(e){}
   if(k===v)return;try{sessionStorage.setItem("eks_reload",v)}catch(e){}
@@ -748,16 +748,16 @@ if(tg?.BackButton)try{tg.BackButton.onClick(goBack)}catch(e){}
 function viewHome(){
   const s=sums(cur),t=tgt(),base=s.inc||1,left=spendLeft(),dl=daysLeft(cur);
   const td=todayStr(),todayOps=(M()?.ops||[]).filter(o=>o.d===td&&o.s!=="out"&&!isFundKey(o.c)),today=todayOps.reduce((a,o)=>a+o.a,0);
-  const sp=100-t.save-t.res,parts=[[sp/100,"#ffffff"],[t.res/100,"#c9bce6"],[t.save/100,"rgba(255,255,255,.45)"]];
+  const sp=100-t.save-t.res,spT=s.plan.need+s.plan.debt+s.plan.want,parts=[...(spT?[["need",s.plan.need],["debt",s.plan.debt],["want",s.plan.want]].filter(x=>x[1]>0).map(([l,v])=>[sp/100*v/spT,`var(--${l})`]):[[sp/100,"var(--need)"]]),[t.res/100,"var(--res)"],[t.save/100,"var(--save)"]];
   const recent=[...(M()?.ops||[])].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,5);
   return`<div class="hero"><div class="top">${wm}${msw()}</div>
    <div class="hc"><button data-act="howLeft" style="border:0;background:none;color:inherit;padding:0"><div class="hl">Осталось на траты ⓘ</div><div class="num">${n0(left)}<i> ₸</i></div></button><br>
     ${dl&&left>0?`<span class="pill glass">≈ ${n0(left/dl)} в день · ещё ${dl} ${plural(dl,"день","дня","дней")}</span>`:left<0?`<span class="pill glass">перерасход</span>`:""}</div>
    <div class="glass ringcard">${ring(parts)}<div>
     <div style="font-size:12px;opacity:.75;margin-bottom:2px">Делим ${sp}/${t.res}/${t.save}</div>
-    <div class="lgr"><span>${I("cart")} Расходы</span><span>${pct(s.spendF/base)} из ${sp}</span></div>
-    <div class="lgr"><span style="color:#c9bce6">${I(LICO.res)} Резервы</span><span>${pct(s.fact.res/base)} из ${t.res}</span></div>
-    <div class="lgr" style="opacity:.75"><span>${I(LICO.save)} Копилки</span><span>${pct(s.fact.save/base)} из ${t.save}</span></div></div></div></div>
+    <div class="lgr"><span><span style="color:var(--need)">${I(LICO.need)}</span><span style="color:var(--want)">${I(LICO.want)}</span> Расходы</span><span>${pct(s.spendF/base)} из ${sp}</span></div>
+    <div class="lgr"><span><span style="color:var(--res)">${I(LICO.res)}</span> Резервы</span><span>${pct(s.fact.res/base)} из ${t.res}</span></div>
+    <div class="lgr"><span><span style="color:var(--save)">${I(LICO.save)}</span> Копилки</span><span>${pct(s.fact.save/base)} из ${t.save}</span></div></div></div></div>
   <div class="body">
    <div class="acts"><button data-act="stats">${I("chart")}Аналитика</button><button data-act="statement">${I("file")}Выписка</button><button data-act="settings">${I("set")}Настройки</button></div>
    <div class="today"><div><small>Сегодня</small><b>${n0(today)} ₸</b></div><div class="rt">${todayOps.length?esc([...new Set(todayOps.map(o=>o.n))].slice(0,2).join(", ")):"трат нет"}${dl&&left>0?`<br>${today<=left/dl?"в пределах нормы":"больше нормы дня"}`:""}</div></div>

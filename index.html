@@ -333,7 +333,7 @@ details.ym .gl span{min-width:0}
 <div class="app"><main id="view"></main></div>
 <nav class="tabs"><div class="in"><button data-tab="home"><svg aria-hidden="true"><use href="#i-home"/></svg>Главная</button><button data-tab="spend"><svg aria-hidden="true"><use href="#i-pie"/></svg>Траты</button><button data-tab="add" class="add"><svg aria-hidden="true"><use href="#i-plus"/></svg>Записать</button><button data-tab="plan"><svg aria-hidden="true"><use href="#i-list"/></svg>План</button><button data-tab="funds"><svg aria-hidden="true"><use href="#i-jar"/></svg>Копилки</button></div></nav>
 <script>
-const APP_VERSION="2026-11-29.30";
+const APP_VERSION="2026-11-29.31";
 (async()=>{try{const r=await fetch("./version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
  if(v&&v!==APP_VERSION){let k;try{k=sessionStorage.getItem("eks_reload")}catch(e){}
   if(k===v)return;try{sessionStorage.setItem("eks_reload",v)}catch(e){}
@@ -492,7 +492,7 @@ function fatal(e){
   const code=e.data?.error||e.message, v=document.getElementById("view");
   document.querySelector("nav.tabs").hidden=true;
   let h;
-  if(code==="forbidden")h=`<div>Доступ к бюджету закрыт для этого аккаунта.</div><div>Ваш Telegram ID:</div><div class="big" id="uid">${esc(e.data.userId)}</div><button class="btn" id="cp">Скопировать ID</button><small>Отправьте этот номер Димитрису, он добавит вас в список.</small>`;
+  if(code==="forbidden")h=`<div>Доступ к бюджету закрыт для этого аккаунта.</div><div>Ваш Telegram ID:</div><div class="big" id="uid">${esc(e.data.userId)}</div><button class="btn" id="cp">Скопировать ID</button><small>Отправьте этот номер владельцу бюджета, он добавит вас в список.</small>`;
   else if(code==="not_in_telegram")h=`<div>Откройте бюджет через бота @eksoda_bot в Telegram.</div>`;
   else if(code==="session_expired")h=`<div>Сессия устарела. Закройте и откройте приложение заново.</div>`;
   else h=`<div>Не удалось загрузить данные.</div><small>${esc(code)}</small><button class="btn" id="retry">Повторить</button>`;

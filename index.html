@@ -322,6 +322,9 @@ details.ym .gl span{min-width:0}
 .lgr .lgn{display:flex;align-items:center}
 .lgr .lic{display:inline-flex;align-items:center;justify-content:flex-start;gap:2px;width:38px;flex-shrink:0}
 .lgr .lic svg.ico{margin:0!important}
+.fund .t{min-width:0}
+.fund .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fund .t small.one{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 </style>
 </head>
@@ -330,7 +333,7 @@ details.ym .gl span{min-width:0}
 <div class="app"><main id="view"></main></div>
 <nav class="tabs"><div class="in"><button data-tab="home"><svg aria-hidden="true"><use href="#i-home"/></svg>Главная</button><button data-tab="spend"><svg aria-hidden="true"><use href="#i-pie"/></svg>Траты</button><button data-tab="add" class="add"><svg aria-hidden="true"><use href="#i-plus"/></svg>Записать</button><button data-tab="plan"><svg aria-hidden="true"><use href="#i-list"/></svg>План</button><button data-tab="funds"><svg aria-hidden="true"><use href="#i-jar"/></svg>Копилки</button></div></nav>
 <script>
-const APP_VERSION="2026-11-29.29";
+const APP_VERSION="2026-11-29.30";
 (async()=>{try{const r=await fetch("./version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
  if(v&&v!==APP_VERSION){let k;try{k=sessionStorage.getItem("eks_reload")}catch(e){}
   if(k===v)return;try{sessionStorage.setItem("eks_reload",v)}catch(e){}
@@ -1560,6 +1563,27 @@ function segLabels(segs,base){const W=15;let acc=0,prev=-99;const out=[];
   const over=out.length?out[out.length-1].x-(100-W/2):0;if(over>0)for(let i=out.length-1,lim=100-W/2;i>=0;i--){out[i].x=Math.min(out[i].x,lim);lim=out[i].x-W}
   return`<div class="seglab">${out.map(o=>`<span style="left:${Math.max(W/2,o.x)}%;color:var(--${o.l})">${I(LICO[o.l])}<b>${Math.round(o.w)}%</b></span>`).join("")}</div>
    <div class="seglg">${[...new Set(out.map(o=>o.l))].map(l=>`<span>${I(LICO[l])}${LAYERS[l].n.toLowerCase()}</span>`).join("")}</div>`}
+
+/* ---------- 30: кольцо из 12 месяцев — по плану, с взносами ---------- */
+/* кусочек = месяц после выбранного; полный — в этом месяце на траты копилки хватает (с плановыми взносами и процентами), красный неполный — не хватает */
+segFill=function(f){const to=shift(cur,12),rows=fundForecast(f,to).filter(x=>x.k>cur).slice(-12);
+  return rows.map(x=>{const avail=x.v+x.out;const fill=x.out?Math.max(0,Math.min(1,avail/x.out)):1;return{ym:x.k,a:x.out,fill,short:x.out?Math.max(0,x.out-Math.max(0,avail)):0}})};
+segRing=function(seg,col){const r=26,c=2*Math.PI*r,n=seg.length,gap=n>1?Math.min(3,c/n*.3):0,sl=c/n-gap;
+  return`<svg viewBox="0 0 62 62" aria-hidden="true">${seg.map((x,i)=>{const off=(-i*c/n).toFixed(2),L=sl*x.fill,cc=x.fill<1?"var(--bad)":col;
+    return`<circle cx="31" cy="31" r="${r}" fill="none" stroke="var(--soft)" stroke-width="7" stroke-dasharray="${sl.toFixed(2)} ${(c-sl).toFixed(2)}" stroke-dashoffset="${off}"/>`+(L>.5?`<circle cx="31" cy="31" r="${r}" fill="none" stroke="${cc}" stroke-width="7" stroke-dasharray="${L.toFixed(2)} ${(c-L).toFixed(2)}" stroke-dashoffset="${off}"/>`:"")}).join("")}</svg>`};
+fundCard=function(f){const l=fundLayer(f),p=fundPlan(f)||{},m=fundMonth(f,cur),debt=l==="debt",own=p.own;
+  const bal=m.bal==null?fundValue(f):m.bal,left=Math.max(0,(p.t||0)-bal);
+  const segMode=!debt&&(p.mode==="gifts"||p.mode==="schedule"||f.c==="trip"),seg=segMode?segFill(f):null;
+  const pc=segMode?null:p.t?Math.min(1,bal/p.t):null;
+  const rateTxt=debt?"":fundRate(f)?String(f.rate).replace(".",",")+"%":"ставка не задана";
+  let line;
+  if(debt)line=`платёж ${n0(fundIn(f,cur))} · осталось ${n0(left)}`;
+  else if(segMode){const bad=seg.find(x=>x.fill<1);line=bad?`<span class="out">в ${MONTH_GEN[Number(bad.ym.slice(5))-1].replace(/я$/,"е").replace(/а$/,"е")} не хватит ${n0(bad.short)}</span>`:`✓ на 12 месяцев вперёд хватает · ${rateTxt}`}
+  else if(m.past)line="прошлый месяц — показан текущий остаток";
+  else if(m.now)line=`сейчас лежит · ${rateTxt}`;
+  else line=`+${n0(m.inn)} взнос${m.pr?` · +${n0(m.pr)} %`:""}${m.out?` · <span class="out">−${n0(m.out)}</span>`:""} · ${rateTxt}`;
+  return`<button class="fund" data-fund="${esc(f.id)}"><span class="ringwrap">${segMode?segRing(seg,`var(--${l})`):fundRing(pc??0,`var(--${l})`)}<span class="rc" style="color:var(--${l})">${I(fundIco(f))}${pc!=null?`<em>${Math.round(pc*100)}%</em>`:""}</span></span>
+   <span class="t"><b>${esc(f.n)}${own?`<span class="tagp me">личная · ${esc(own)}</span>`:""}</b><em>${debt?"осталось "+n0(left):n0(bal)+" ₸"}</em><small class="one">${line}</small></span></button>`};
 
 
 document.getElementById("view").innerHTML=loadingHtml();
